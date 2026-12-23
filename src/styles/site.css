@@ -1,0 +1,187 @@
+@font-face {
+  font-family: Display;
+  src: url('@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2') format('woff2');
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Display;
+  src: url('@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-italic.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --ivory: #f4f1eb;
+  --stone: #c5bdb0;
+  --concrete: #858580;
+  --carbon: #191919;
+  --gutter: clamp(20px, 4.5vw, 96px);
+  --space: clamp(88px, 11vw, 206px);
+  --serif: Display, 'Times New Roman', serif;
+  --ease: cubic-bezier(.2,.7,.2,1);
+}
+* { box-sizing: border-box }
+body,h1,h2,h3,p { margin: 0 }
+body {
+  color: var(--carbon);
+  background: var(--ivory);
+  font: 400 clamp(15px,1.1vw,19px)/1.6 Inter, sans-serif;
+  letter-spacing: -.018em;
+}
+h1,h2,h3,.statement,.caption,#contact .wrap > p,.closing a {
+  font: 400 6.4vw/1 var(--serif);
+  letter-spacing: -.045em;
+}
+a { color: inherit; text-decoration: none }
+a,summary,button { touch-action: manipulation; cursor: pointer }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px }
+img { display: block }
+.wrap { width: min(calc(100% - 2 * var(--gutter)), 1840px); margin-inline: auto }
+.label {
+  font: 500 clamp(10px,.78vw,13px)/1.4 Inter,sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.skip { position: fixed; z-index: 5; top: 10px; left: 10px; padding: 12px; background: var(--ivory); transform: translateY(-160%) }
+.skip:focus { transform: none }
+
+/* Masthead */
+header,nav,.brand,.section-head,.closing,footer .wrap { display: flex; align-items: center; justify-content: space-between }
+header { min-height: clamp(84px,7vw,135px) }
+.brand { gap: 13px }
+.brand img:last-child { margin-top: -5px }
+nav { gap: 3.6vw; font-size: clamp(14px,1vw,18px); font-weight: 500 }
+nav a,footer a,.mast a { padding-block: 12px; position: relative }
+nav a::after,footer a::after {
+  content: ''; position: absolute; inset: auto 0 9px; height: 1px;
+  background: currentColor; transform-origin: left; transform: scaleX(0);
+}
+nav a:is(:focus-visible,:hover)::after,footer a:hover::after { transform: scaleX(1) }
+button { display: none }
+.mast { position: relative; z-index: 1; margin-top: clamp(40px,3.2vw,72px) }
+h1 { font-size: min(9.35vw,189px); line-height: 1.03; font-weight: 390 }
+h1 em,#contact em { display: block; margin-left: 18%; font-weight: 400 }
+.mast p { position: absolute; top: 9%; right: 0; width: 22%; font-size: clamp(14px,1.16vw,23px); line-height: 1.42; text-wrap: balance }
+.mast a { position: absolute; bottom: 6%; display: flex; gap: 15px; align-items: center }
+.mast a span { font-size: 20px; font-weight: 350 }
+.panorama { display: block; height: clamp(360px,39vw,900px); overflow: hidden; margin-top: -.4vw; background: var(--stone) }
+.panorama img,.frame img { width: 100%; height: 100%; object-fit: cover }
+.panorama img { object-position: 50% 44% }
+
+/* Studio and works */
+#studio { display: grid; grid-template-columns: 17% 42% 41%; row-gap: 5vw; padding-block: var(--space) }
+#studio h2 { padding-top: 1em }
+.statement { grid-column: 2/-1; font-size: min(4.65vw,94px); line-height: 1.08; max-width: 30ch; letter-spacing: -.035em; text-wrap: balance }
+#studio p:nth-last-child(2) { grid-column: 2 }
+#studio p:not(.statement) { width: 80%; max-width: 40ch }
+#works { padding-bottom: var(--space) }
+.section-head { border-top: 1px solid; padding: 1.3vw 0 5vw; align-items: baseline }
+.section-head h2 { font-size: min(6.4vw,130px) }
+.projects { display: grid; grid-template-columns: 2.05fr 1fr; gap: 7vw 2vw; align-items: start }
+details:nth-child(2) { margin-top: 14vw }
+details:last-child { grid-column: 1/-1; width: 60%; margin-left: 25% }
+summary { list-style: none }
+summary::-webkit-details-marker { display: none }
+.frame { display: block; overflow: hidden; aspect-ratio: 1.52; background: var(--stone) }
+details:nth-child(2) .frame { aspect-ratio: 1/1.1 }
+details:last-child .frame { aspect-ratio: 1.6 }
+.caption { display: flex; align-items: flex-start; gap: 1.15vw; padding-top: 18px; font-size: clamp(23px,2.65vw,54px); letter-spacing: -.035em }
+.caption .label { padding-top: .5em }
+small { display: block; font: 400 clamp(13px,.96vw,17px)/1.5 Inter,sans-serif; letter-spacing: -.01em; margin-top: 9px }
+.plus { margin: .18em 0 0 auto; position: relative; width: .65em; height: .65em; flex: none }
+.plus::before,.plus::after { content: ''; position: absolute; top: 50%; width: 100%; height: 1px; background: currentColor }
+.plus::after { transform: rotate(90deg) }
+details[open] .plus::after { transform: none }
+details p { max-width: 52ch; margin-top: 22px }
+@media (hover:hover) {
+  summary:hover img { transform: scale(1.035) }
+  .mast a:hover span { transform: translateY(5px) }
+  .closing a:hover span { transform: translate(4px,-4px) }
+}
+
+/* Principles and colophon */
+#approach { background: var(--stone); padding-block: 9vw }
+.principles { position: relative; display: grid; grid-template-columns: repeat(3,1fr); border-top: 1px solid; margin-top: 4vw }
+.principles div { position: relative; padding: 2vw 1vw 1vw 0 }
+.principles div + div { border-left: 1px solid #19191980; padding-left: 2.6vw; margin-top: 6vw }
+.principles div:last-child { margin-top: 12vw }
+h3 { font-size: min(7.65vw,154px); margin: .2em 0 .3em }
+.principles div:last-child h3 { font-style: italic }
+.principles p { max-width: 34ch }
+#contact,footer { background: var(--carbon); color: var(--ivory) }
+#contact { padding: 9vw 0 7vw }
+#contact .wrap > p { font-size: min(12vw,240px); line-height: .87; margin-block: 4vw 8vw }
+.closing,footer .wrap { border-top: 1px solid var(--concrete); padding-top: 30px }
+.closing a { font-size: clamp(26px,3vw,58px); border-bottom: 1px solid; padding-bottom: 9px }
+.closing span { display: inline-block; font: 350 .7em Inter,sans-serif; margin-left: 1vw }
+footer .wrap { padding-bottom: 35px; gap: 24px }
+footer img { filter: brightness(0) invert(.95) }
+footer p { margin-right: auto; font-size: 13px; color: var(--stone) }
+
+@media (min-width:701px) and (max-width:1000px) {
+  .mast p { width: 28%; top: 0; font-size: 13px }
+  .mast a { bottom: 0 }
+  #studio { grid-template-columns: 16% 42% 42% }
+  #studio p:not(.statement) { width: 92% }
+  .projects { grid-template-columns: 1.65fr 1fr }
+  .caption .label { display: none }
+  .principles p { font-size: 14px }
+}
+@media (max-width:700px) {
+  :root { --gutter: 5.6vw }
+  header { flex-wrap: wrap; min-height: 76px; padding-block: 15px }
+  .brand { gap: 10px }
+  .brand img:first-child { width: 33px; height: auto }
+  .brand img:last-child { width: 91px; height: auto }
+  button:not([hidden]) { display: flex; align-items: center; gap: 10px; padding: 14px 0 14px 12px; font: 500 14px Inter,sans-serif; color: inherit; border: none; background: none }
+  button span { width: 23px; height: 8px; border-block: 1px solid }
+  button[aria-expanded=true] span { height: 1px; border-bottom: none }
+  button:not([hidden])[aria-expanded=false] + nav { display: none }
+  @media (scripting:enabled) {
+    button[hidden] + nav { display: none }
+  }
+  nav { width: 100%; flex-direction: column; gap: 0; padding-top: 20px }
+  nav a { width: 100%; font: 400 36px/1.15 var(--serif); border-top: 1px solid var(--stone) }
+  nav a::after { display: none }
+  .mast { margin-top: 44px }
+  h1 { font-size: 12.8vw; line-height: .98 }
+  h1 em { margin: .05em 0 0 16%; max-width: 8.5em }
+  .mast p { position: static; width: 73%; max-width: 270px; margin-block: 30px 24px; text-wrap: pretty }
+  .mast a { right: 0; bottom: 0; gap: 5px; padding: 8px 0 }
+  .mast a span { font-size: 16px }
+  .panorama { height: min(110vw,60svh); margin: 0 }
+  .panorama img { object-position: 53% center }
+  #studio { display: block }
+  .statement { font-size: 8.35vw; margin: 32px 0; line-height: 1.1 }
+  #studio p:not(.statement) { width: 92%; margin: 16px 0 0 auto }
+  .section-head { flex-direction: column-reverse; gap: 16px; padding: 20px 0 36px }
+  .section-head h2 { font-size: 12.4vw }
+  .projects { display: flex; flex-direction: column; gap: 64px }
+  details:first-child { width: 100% }
+  details:first-child .frame { width: 100vw; margin-left: calc(-1 * var(--gutter)); aspect-ratio: 1.3 }
+  details:nth-child(2),details:last-child { width: 92%; margin: 0 }
+  details:nth-child(2) { align-self: end }
+  details:last-child .frame { aspect-ratio: 1.24 }
+  .caption { font-size: 7vw; gap: 10px; padding-top: 15px }
+  .caption .label { padding-top: .3em }
+  #approach,#contact { padding-block: 76px }
+  .principles { display: block; border: none; margin-top: 36px }
+  .principles div,.principles div + div,.principles div:last-child { border: none; border-top: 1px solid; margin: 0; padding: 18px 0 32px }
+  .principles div:nth-child(2) { padding-left: 12% }
+  .principles div:last-child { padding-bottom: 0 }
+  h3 { font-size: 16vw; margin: 8px 0 16px }
+  #contact .wrap > p { font-size: 20vw; margin: 50px 0 65px }
+  #contact em { margin-left: 15%; max-width: 4em }
+  .closing { flex-direction: column; align-items: start; gap: 32px }
+  .closing a { font-size: 7.4vw }
+  footer .wrap { flex-wrap: wrap; padding-top: 18px }
+  footer p { order: 1; width: 100%; font-size: 12px }
+}

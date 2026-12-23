@@ -1,0 +1,139 @@
+/* Layout and visibility are independent of the observer. */
+h1 > span,#contact p > span { display: block }
+.project-title { display: inline-block }
+/* Explicitly cancel in-flight transitions when the OS preference changes. */
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after,details::details-content { transition-property: none }
+}
+@media (max-width:700px) {
+  h1 em span,#contact em span { display: block }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --turn: .44s var(--ease);
+    --line: .94s cubic-bezier(.18,.76,.21,1);
+    --photo: 1.25s cubic-bezier(.22,.68,.16,1);
+    --beat: .13s;
+  }
+  html { scroll-behavior: smooth }
+  .brand,nav a,.mast p,.mast a,.section-head h2.enter {
+    animation: settle var(--line) backwards;
+  }
+  nav a:nth-child(2) { animation-delay: .05s }
+  nav a:nth-child(3) { animation-delay: .1s }
+  nav a:nth-child(4) { animation-delay: .15s }
+  .mast p,.mast a { animation-delay: .2s }
+  h1 > span,#contact p.enter > span { animation: typeset var(--line) backwards }
+  h1 em,#contact p.enter em { animation: typeset var(--line) var(--beat) backwards }
+  .panorama { animation: aperture var(--photo) }
+  .panorama img { animation: focus var(--photo) }
+  nav a::after,footer a::after,.mast a span,.closing span,.plus::after,.project-title,button span {
+    transition: transform var(--turn);
+  }
+  @media (max-width:700px) {
+    h1 em,#contact p.enter em { animation: none }
+    h1 em span,#contact p.enter em span { animation: typeset var(--line) var(--beat) backwards }
+    h1 em span:last-child,#contact p.enter em span:last-child { animation-delay: calc(2 * var(--beat)) }
+    button[aria-expanded=true] span { transform: rotate(180deg) }
+    button[aria-expanded=true] + nav { animation: unfold var(--turn) }
+    nav a { animation-duration: .55s; flex: none }
+    @supports (interpolate-size: allow-keywords) {
+      nav {
+        interpolate-size: allow-keywords;
+        overflow: clip;
+        transition: height var(--turn), opacity .25s, display .44s allow-discrete;
+      }
+      nav:focus-within { overflow: visible }
+      button:not([hidden])[aria-expanded=false] + nav { height: 0; opacity: 0; padding: 0 }
+      @starting-style { button[aria-expanded=true] + nav { height: 0; opacity: 0 } }
+      /* Resolve anchor positions against the collapsed header. */
+      nav.navigating { transition: none }
+    }
+  }
+
+  /* Ink moves through the clauses without forcing desktop line breaks. */
+  .statement.enter span { animation: ink var(--line) backwards }
+  .statement span:nth-child(2) { animation-delay: .16s }
+  .statement span:nth-child(3) { animation-delay: .32s }
+  .statement span:nth-child(4) { animation-delay: .48s }
+  #studio p.enter:not(.statement),.principles .enter p,.closing.enter {
+    animation: settle var(--line) .12s backwards;
+  }
+  #studio p.enter:last-child { animation-delay: .25s }
+
+  .frame.enter { animation: open-frame var(--photo) backwards }
+  .frame.enter + .caption { animation: settle var(--line) .17s backwards }
+  .frame img { transition: transform var(--line) }
+  @media (hover:hover) {
+    summary:hover .project-title { transform: translateX(.12em) }
+  }
+  details[open] .plus { transform: rotate(180deg) }
+  .plus { transition: transform var(--turn) }
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    details { interpolate-size: allow-keywords }
+    details::details-content {
+      height: 0;
+      opacity: 0;
+      overflow: clip;
+      display: flow-root;
+      transition: height var(--turn), opacity .3s, content-visibility .44s allow-discrete;
+    }
+    details[open]::details-content { height: auto; opacity: 1 }
+  }
+
+  /* Each rule grows from its junction with the preceding plane. */
+  .principles.enter { border-top-color: transparent }
+  .principles.enter::before,.principles div.enter::before {
+    content: ''; position: absolute; left: 0; top: -1px;
+    width: 100%; height: 1px; background: currentColor;
+    transform-origin: top left;
+    animation: rule var(--line) var(--offset,0s) backwards;
+  }
+  .principles .enter h3 { animation: typeset var(--line) calc(var(--offset,0s) + .07s) backwards }
+  .principles .enter p { animation-delay: calc(var(--offset,0s) + .2s) }
+  @media (min-width:701px) {
+    .principles div:first-child::before { content: none }
+    .principles div + div.enter { border-left-color: transparent }
+    .principles div.enter::before { width: 1px; height: 100%; top: 0; left: -1px; opacity: .5; animation-name: plumb }
+    .principles div:nth-child(2) { --offset: .12s }
+    .principles div:nth-child(3) { --offset: .24s }
+  }
+  @media (max-width:700px) {
+    .principles.enter::before { content: none }
+    .principles div.enter { border-top-color: transparent }
+  }
+  #contact.enter { animation: dusk var(--photo) }
+  #contact p.enter em { animation-duration: 1.15s }
+  .closing a { transition: border-color var(--turn),color var(--turn) }
+  .closing a:hover { border-color: transparent; color: var(--stone) }
+
+  /* Scroll timelines use translate independently of pointer zoom. */
+  @supports (animation-timeline: view()) {
+    .panorama img {
+      animation: focus var(--photo), drift linear both;
+      animation-timeline: auto, view();
+      animation-range: normal, exit 0% exit 100%;
+    }
+    .frame img {
+      scale: 1.055;
+      animation: depth linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes settle { from { opacity: .2; transform: translateY(13px) } }
+@keyframes typeset {
+  from { opacity: .25; transform: translateY(.32em); clip-path: inset(-30% -5% 38%) }
+  to { clip-path: inset(-30% -5% -40%) }
+}
+@keyframes aperture { from { clip-path: inset(0 5% 24%) } to { clip-path: inset(0) } }
+@keyframes focus { from { transform: scale(1.045) } }
+@keyframes unfold { from { clip-path: inset(0 0 55%) } to { clip-path: inset(0) } }
+@keyframes ink { from { color: #766e63 } }
+@keyframes open-frame { from { clip-path: inset(0 0 38% 5%) } to { clip-path: inset(0) } }
+@keyframes rule { from { transform: scaleX(0) } }
+@keyframes plumb { from { transform: scaleY(0) } }
+@keyframes dusk { from { background-color: #393630 } }
+@keyframes drift { to { translate: 0 7% } }
+@keyframes depth { from { translate: 0 -2.4% } to { translate: 0 2.4% } }

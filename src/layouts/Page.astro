@@ -1,0 +1,49 @@
+---
+import { getImage } from 'astro:assets';
+import cover from '../../references/assets/hero.webp';
+import roman from '@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2?url';
+import italic from '@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-italic.woff2?url';
+import '../styles/site.css';
+import '../styles/motion.css';
+import { origin } from '../origin';
+
+const title = 'VOLUMÉ — Contemporary Architecture Studio';
+const description = 'An independent architecture concept by Zakaryae Rouane. Explore three studies of space, material and light in concrete, stone and timber.';
+const preview = await getImage({src:cover, width:1200, height:630, format:'jpg'});
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#F4F1EB" />
+    <link rel="icon" href="/symbol.svg" />
+    {origin && <link rel="canonical" href={origin} />}
+    {origin && <meta property="og:url" content={origin} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:type" content="website" />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={origin ? new URL(preview.src,origin).href : preview.src} />
+    <meta property="og:image:alt" content="A stone house overlooking a pool and a wooded coastline" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {[roman,italic].map(href => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin="anonymous" />)}
+  </head>
+  <body id="top">
+    <slot />
+    <script>
+      if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('enter');
+              observer.unobserve(entry.target);
+            }
+          }
+        }, {rootMargin: '0px 0px 32px'});
+        document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
+      }
+    </script>
+  </body>
+</html>

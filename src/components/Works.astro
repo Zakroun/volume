@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import courtyard from '../../references/assets/courtyard-house.webp';
+import monolith from '../../references/assets/monolith-residence.webp';
+import pavilion from '../../references/assets/quiet-pavilion.webp';
+
+const works = [
+  {
+    title: 'The Courtyard House', type: 'Residential Architecture', src: courtyard,
+    alt: 'An olive tree between timber shutters and a narrow courtyard pool',
+    sizes: '(max-width: 700px) 100vw, (max-width: 1000px) 56vw, 60vw',
+    story: 'An olive tree takes the place of a central hall. Moving between rooms means following the edge of its canopy, with a strip of water carrying reflected light beneath the deep eaves.'
+  },
+  {
+    title: 'Monolith Residence', type: 'Contemporary Living', src: monolith,
+    alt: 'Stacked concrete volumes framing a recessed entrance among trees',
+    sizes: '(max-width: 700px) 82vw, (max-width: 1000px) 34vw, 30vw',
+    story: 'From the path, the house reads as a single block. At the threshold the upper floor reaches out, sheltering the door. Deep cuts in the concrete frame small, private views into the trees.'
+  },
+  {
+    title: 'The Quiet Pavilion', type: 'Cultural Architecture', src: pavilion,
+    alt: 'A low glass pavilion reflected in still water at the woodland edge',
+    sizes: '(max-width: 700px) 82vw, 55vw',
+    story: 'A thin roof extends beyond the glass to make a shaded walk around the reading room. From a seat inside, the edge of the pool meets the forest floor and the roof disappears from view.'
+  }
+];
+---
+<section id="works" class="wrap">
+    <div class="section-head">
+    <h2 data-reveal>Selected Works</h2>
+    <span class="label">02 — Three projects</span>
+  </div>
+  <div class="projects">
+    {works.map(({title,type,src,alt,sizes,story},i) => (
+      <details>
+        <summary>
+          <span class="frame" data-reveal>
+            <Image src={src} alt={alt} widths={[360,640,840,src.width]} sizes={sizes} quality={82} loading="lazy" />
+          </span>
+          <span class="caption">
+            <span class="label">0{i+1}</span>
+            <span><span class="project-title">{title}</span><small>{type}</small></span>
+            <span class="plus" aria-hidden="true"></span>
+          </span>
+        </summary>
+        <p>{story}</p>
+      </details>
+    ))}
+  </div>
+</section>
