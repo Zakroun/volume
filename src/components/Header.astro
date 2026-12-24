@@ -6,7 +6,7 @@
   </a>
   <button hidden aria-controls="links" aria-expanded="false">Menu<span></span></button>
   <nav id="links" aria-label="Main">
-    {['Studio','Works','Approach','Contact'].map(item => <a href={'#'+item.toLowerCase()}>{item}</a>)}
+    {['Studio','Works','Approach','Contact'].map(item => <a href={'#'+item.toLowerCase()}>{item === 'Contact' ? 'Colophon' : item}</a>)}
   </nav>
 </header>
 <script>

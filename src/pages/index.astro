@@ -6,9 +6,9 @@ import { Image, getImage } from 'astro:assets';
 import hero from '../../references/assets/hero.webp';
 const narrow = await getImage({src: hero, width: 756, height: 756, fit: 'cover', quality: 84, format: 'webp'});
 const approach = [
-  ['I','Space','Proportion, sequence and silence. We shape volumes before surfaces so every room has purpose.'],
-  ['II','Material','Honest concrete, stone and timber, left to show their texture and to age well.'],
-  ['III','Light','The final material. We orient, open and frame to let daylight draw the architecture.']
+  ['Space', 'In the courtyard house, the route between rooms follows the edge of the olive canopy.'],
+  ['Material', 'The fine vertical grain of timber shutters sets off the broad planes of concrete.'],
+  ['Light', 'In the pavilion pool, the reflection of the roof draws a dark line across the trees.']
 ];
 ---
 <Page>
@@ -16,9 +16,8 @@ const approach = [
   <main id="main">
     <section class="hero">
       <div class="wrap mast">
-        <h1><span>Shaping spaces.</span> <em><span>Defining</span> <span>experiences.</span></em></h1>
-        <p>A contemporary architecture studio working in concrete, timber and light.</p>
-        <a class="label" href="#studio">Scroll <span aria-hidden="true">↓</span></a>
+        <h1><span>Architecture</span> <em><span>in changing</span> <span>light.</span></em></h1>
+        <p>Beyond the shade of the concrete roof, a narrow view of the coast.</p>
       </div>
       <picture class="panorama">
         <source media="(max-width: 700px) and (max-aspect-ratio: 3/5)" srcset={narrow.src} />
@@ -26,42 +25,32 @@ const approach = [
       </picture>
     </section>
     <section class="wrap" id="studio">
-      <h2 class="label">01 — Studio</h2>
-      <p class="statement" data-reveal><span>We believe architecture begins in <em>silence</em></span> — <span>in the weight of a wall,</span> <span>the grain of a surface,</span> <span>and the way a room receives the morning.</span></p>
-      <p data-reveal>Every VOLUMÉ project starts from the site and its light. We draw fewer lines, and make each one count.</p>
-      <p data-reveal>The result is calm, durable space — built to be lived in slowly and to age with dignity.</p>
+      <h2 class="statement" data-reveal><span>Where does a room <em>end?</em></span> <span>At the glass,</span> <span>at the edge of the roof,</span> <span>or across the water?</span></h2>
+      <p data-reveal>At VOLUMÉ, we study the space between a building and its surroundings. These three designs follow that boundary from an enclosed courtyard to a clearing in the trees.</p>
     </section>
     <Works />
     <section id="approach">
       <div class="wrap">
-        <h2 class="label">03 — Our approach</h2>
-        <div class="principles" data-reveal>
-          {approach.map(([number,name,copy]) => (
+        <div class="principles">
+          {approach.map(([name,copy]) => (
             <div data-reveal>
-              <span class="label">{number}</span>
-              <h3>{name}</h3>
+              <h2>{name}</h2>
               <p>{copy}</p>
             </div>
           ))}
         </div>
       </div>
     </section>
-    <section id="contact" data-reveal>
-      <div class="wrap">
-        <h2 class="label">04 — Contact</h2>
-        <p data-reveal><span>Let us</span> <em><span>build</span> <span>quietly.</span></em></p>
-        <div class="closing" data-reveal>
-          <a href="https://zakaryaerouane-portfolio.vercel.app/">Visit the designer’s portfolio <span aria-hidden="true">↗</span></a>
-          <p>VOLUMÉ is a fictional studio.<br />All three designs are architectural studies.</p>
-        </div>
-      </div>
-    </section>
   </main>
-  <footer>
+  <footer id="contact" data-reveal>
     <div class="wrap">
-      <img width="40" height="28" src="/symbol.svg" alt="VOLUMÉ" />
-      <p>Independent architectural concept. <br />Personal design project by Zakaryae Rouane.</p>
-      <a href="#top" class="label">Back to top ↑</a>
+      <img class="signature" data-reveal width="976" height="228" src="/wordmark.svg" alt="VOLUMÉ" />
+      <div class="closing" data-reveal>
+        <p>A fictional architecture studio by<br />
+          <a href="https://zakaryaerouane-portfolio.vercel.app/">Zakaryae Rouane <span aria-hidden="true">↗</span></a>
+        </p>
+        <a href="#top">Back to top ↑</a>
+      </div>
     </div>
   </footer>
 </Page>

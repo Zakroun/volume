@@ -46,7 +46,7 @@ for (const [width,height] of [[320,660],[390,844],[768,1024],[1024,768],[1440,90
       await project.locator('summary').press('Space');
       await expect(project.locator('p')).toBeHidden();
     }
-    await page.locator('footer a').click();
+    await page.locator('footer a[href="#top"]').click();
     await expect(page.locator('header')).toBeInViewport();
     expect(errors).toEqual([]);
   });
